@@ -1,0 +1,5 @@
+.DS_Store
+
+# Instalación local de herramientas (BMAD / Claude Code skills) — regenerable, no es contenido del proyecto
+.claude/
+_bmad/

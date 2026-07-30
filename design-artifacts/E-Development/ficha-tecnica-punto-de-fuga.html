@@ -1,0 +1,418 @@
+<title>Ficha Técnica — Punto de Fuga</title>
+<style>
+  :root {
+    --bg: #eef0f1;
+    --surface: #ffffff;
+    --surface-sunken: #e5e8ea;
+    --ink: #14181d;
+    --ink-muted: #5b6570;
+    --ink-faint: #89929c;
+    --border: #d8dcdf;
+    --border-strong: #c0c6ca;
+    --accent-verify: #c2570b;
+    --accent-verify-soft: #f4e2d2;
+    --accent-public: #3e6b6f;
+    --accent-public-soft: #dce8e8;
+    --stamp: #b34d0a;
+    --shadow: 0 1px 2px rgba(20, 24, 29, 0.04), 0 8px 24px rgba(20, 24, 29, 0.06);
+    --radius-s: 4px;
+    --radius-m: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151a;
+      --surface: #1b1f26;
+      --surface-sunken: #21262e;
+      --ink: #e8eaed;
+      --ink-muted: #9aa3ad;
+      --ink-faint: #6b7480;
+      --border: #2b3038;
+      --border-strong: #3a4048;
+      --accent-verify: #e08a3e;
+      --accent-verify-soft: #3a2a1a;
+      --accent-public: #6fb3b8;
+      --accent-public-soft: #1c2c2d;
+      --stamp: #e08a3e;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151a;
+    --surface: #1b1f26;
+    --surface-sunken: #21262e;
+    --ink: #e8eaed;
+    --ink-muted: #9aa3ad;
+    --ink-faint: #6b7480;
+    --border: #2b3038;
+    --border-strong: #3a4048;
+    --accent-verify: #e08a3e;
+    --accent-verify-soft: #3a2a1a;
+    --accent-public: #6fb3b8;
+    --accent-public-soft: #1c2c2d;
+    --stamp: #e08a3e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #eef0f1;
+    --surface: #ffffff;
+    --surface-sunken: #e5e8ea;
+    --ink: #14181d;
+    --ink-muted: #5b6570;
+    --ink-faint: #899299;
+    --border: #d8dcdf;
+    --border-strong: #c0c6ca;
+    --accent-verify: #c2570b;
+    --accent-verify-soft: #f4e2d2;
+    --accent-public: #3e6b6f;
+    --accent-public-soft: #dce8e8;
+    --stamp: #b34d0a;
+    --shadow: 0 1px 2px rgba(20, 24, 29, 0.04), 0 8px 24px rgba(20, 24, 29, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+  .banner .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-faint); }
+
+  /* ---- Identity block (public info) ---- */
+  .identity {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .identity__photo {
+    height: 220px;
+    background:
+      linear-gradient(180deg, rgba(20,24,29,0) 45%, rgba(20,24,29,0.55) 100%),
+      repeating-linear-gradient(135deg, var(--surface-sunken) 0px, var(--surface-sunken) 14px, var(--border) 14px, var(--border) 15px);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px 24px;
+  }
+  .identity__photo-tag {
+    color: #f4f1ea;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    background: rgba(20, 24, 29, 0.55);
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(2px);
+  }
+  .identity__body { padding: 22px 24px 24px; }
+  .identity__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .identity__name {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 4px;
+  }
+  .identity__meta { color: var(--ink-muted); font-size: 14.5px; }
+  .identity__meta span + span::before { content: "·"; margin: 0 7px; color: var(--ink-faint); }
+
+  .rating {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .rating__score { font-size: 20px; font-weight: 700; }
+  .rating__count { font-size: 13px; color: var(--ink-muted); }
+
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--accent-public);
+    background: var(--accent-public-soft);
+    border: 1px solid color-mix(in srgb, var(--accent-public) 35%, transparent);
+    padding: 5px 10px 5px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .source-tag__icon {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent-public);
+    color: var(--surface);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700;
+    flex: none;
+  }
+
+  .identity__row {
+    display: flex;
+    gap: 22px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .identity__stat { min-width: 120px; }
+  .identity__stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-faint); margin-bottom: 3px; }
+  .identity__stat-value { font-size: 14.5px; }
+
+  /* ---- Verified technical sheet ---- */
+  .tech {
+    background: var(--surface);
+    border: 1.5px solid var(--accent-verify);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .tech__header {
+    background: var(--accent-verify-soft);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1.5px solid var(--accent-verify);
+    flex-wrap: wrap;
+  }
+  .tech__heading { display: flex; align-items: center; gap: 12px; }
+  .stamp {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 2px dashed var(--stamp);
+    color: var(--stamp);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-align: center;
+    line-height: 1.1;
+    transform: rotate(-8deg);
+    flex: none;
+  }
+  .tech__title { font-size: 15.5px; font-weight: 700; margin: 0; }
+  .tech__subtitle { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+  .tech__meta { font-size: 12px; color: var(--ink-muted); text-align: right; }
+  .tech__meta strong { color: var(--ink); font-weight: 600; }
+
+  .tech__body { padding: 4px 0 8px; }
+
+  .spec-group { padding: 18px 24px; border-bottom: 1px solid var(--border); }
+  .spec-group:last-child { border-bottom: none; }
+  .spec-group__title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-verify);
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px 20px;
+  }
+  .spec {
+    border-left: 2px solid var(--border);
+    padding-left: 10px;
+  }
+  .spec__label { font-size: 12.5px; color: var(--ink-muted); margin-bottom: 2px; }
+  .spec__value { font-size: 15px; font-weight: 600; }
+  .spec__value.ok { color: var(--accent-public); }
+  .spec__unit { font-size: 12px; font-weight: 400; color: var(--ink-muted); margin-left: 3px; }
+
+  .tech__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    background: var(--surface-sunken);
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: var(--radius-s);
+    cursor: pointer;
+  }
+  .btn:focus-visible { outline: 2px solid var(--accent-verify); outline-offset: 2px; }
+  .btn--primary { background: var(--accent-verify); border-color: var(--accent-verify); color: #fff8f0; }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 520px) {
+    .identity__top { flex-direction: column; }
+    .tech__header { flex-direction: column; align-items: flex-start; }
+    .tech__meta { text-align: left; }
+  }
+</style>
+
+<div class="page">
+  <div class="banner"><span>Punto de Fuga</span><span class="dot"></span><span>Vista previa · ficha de locación tal como la ve un Director de Producción</span></div>
+
+  <!-- INFORMACIÓN GENERAL — capa pública -->
+  <div class="identity">
+    <div class="identity__photo">
+      <span class="identity__photo-tag">📷 12 fotos · Tour 360° disponible</span>
+    </div>
+    <div class="identity__body">
+      <div class="identity__top">
+        <div>
+          <h1 class="identity__name">Nave Delta 12</h1>
+          <div class="identity__meta"><span>Espacio industrial event-ready</span><span>Arganzuela, Madrid</span><span>Nave rehabilitada</span></div>
+        </div>
+        <div class="rating">
+          <span class="rating__score">4.7</span>
+          <span>★</span>
+          <span class="rating__count">(83 reseñas)</span>
+        </div>
+      </div>
+
+      <span class="source-tag"><span class="source-tag__icon">G</span>Información general · Fuente: Google Places API</span>
+
+      <div class="identity__row">
+        <div class="identity__stat"><div class="identity__stat-label">Dirección</div><div class="identity__stat-value">C. de Antracita 12, 28045 Madrid</div></div>
+        <div class="identity__stat"><div class="identity__stat-label">Categoría</div><div class="identity__stat-value">Espacio para eventos</div></div>
+        <div class="identity__stat"><div class="identity__stat-label">Horario</div><div class="identity__stat-value">Visitas concertadas, 9:00–20:00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FICHA TÉCNICA — capa verificada -->
+  <div class="tech">
+    <div class="tech__header">
+      <div class="tech__heading">
+        <div class="stamp">Verificado<br />P·F</div>
+        <div>
+          <p class="tech__title">Ficha Técnica — Sello de Verificación</p>
+          <p class="tech__subtitle">Levantada en sitio por el equipo técnico de Punto de Fuga</p>
+        </div>
+      </div>
+      <div class="tech__meta">Última verificación<br /><strong>14 mar. 2026</strong></div>
+    </div>
+
+    <div class="tech__body">
+      <div class="spec-group">
+        <p class="spec-group__title">Capacidad y dimensiones</p>
+        <div class="spec-grid">
+          <div class="spec"><div class="spec__label">Aforo de pie</div><div class="spec__value mono">420 <span class="spec__unit">pers.</span></div></div>
+          <div class="spec"><div class="spec__label">Aforo sentado</div><div class="spec__value mono">180 <span class="spec__unit">pers.</span></div></div>
+          <div class="spec"><div class="spec__label">Superficie total</div><div class="spec__value mono">540 <span class="spec__unit">m²</span></div></div>
+          <div class="spec"><div class="spec__label">Altura de techo</div><div class="spec__value mono">6.20 <span class="spec__unit">m</span></div></div>
+        </div>
+      </div>
+
+      <div class="spec-group">
+        <p class="spec-group__title">Infraestructura eléctrica</p>
+        <div class="spec-grid">
+          <div class="spec"><div class="spec__label">Potencia disponible</div><div class="spec__value mono">45 <span class="spec__unit">kW</span></div></div>
+          <div class="spec"><div class="spec__label">Acometida</div><div class="spec__value">Trifásica 400V</div></div>
+          <div class="spec"><div class="spec__label">Cuadros eléctricos</div><div class="spec__value mono">3 <span class="spec__unit">unid., perimetrales</span></div></div>
+        </div>
+      </div>
+
+      <div class="spec-group">
+        <p class="spec-group__title">Accesos y logística de carga</p>
+        <div class="spec-grid">
+          <div class="spec"><div class="spec__label">Muelle de carga</div><div class="spec__value ok">Sí, cota 0</div></div>
+          <div class="spec"><div class="spec__label">Ancho acceso principal</div><div class="spec__value mono">3.40 <span class="spec__unit">m</span></div></div>
+          <div class="spec"><div class="spec__label">Distancia carga → montaje</div><div class="spec__value mono">18 <span class="spec__unit">m</span></div></div>
+          <div class="spec"><div class="spec__label">Horario carga/descarga</div><div class="spec__value">7:00–11:00</div></div>
+        </div>
+      </div>
+
+      <div class="spec-group">
+        <p class="spec-group__title">Zona de crew / backstage</p>
+        <div class="spec-grid">
+          <div class="spec"><div class="spec__label">Camerinos</div><div class="spec__value mono">2</div></div>
+          <div class="spec"><div class="spec__label">Baños de staff</div><div class="spec__value ok">Independientes</div></div>
+          <div class="spec"><div class="spec__label">Zona de catering</div><div class="spec__value ok">Sí, 30 m²</div></div>
+          <div class="spec"><div class="spec__label">Wifi dedicado crew</div><div class="spec__value mono">300 <span class="spec__unit">Mbps</span></div></div>
+        </div>
+      </div>
+
+      <div class="spec-group">
+        <p class="spec-group__title">Condiciones estructurales y normativa</p>
+        <div class="spec-grid">
+          <div class="spec"><div class="spec__label">Resistencia de suelo</div><div class="spec__value mono">750 <span class="spec__unit">kg/m²</span></div></div>
+          <div class="spec"><div class="spec__label">Puntos de anclaje rigging</div><div class="spec__value mono">8</div></div>
+          <div class="spec"><div class="spec__label">Límite sonoro (normativa)</div><div class="spec__value mono">95 <span class="spec__unit">dB</span></div></div>
+          <div class="spec"><div class="spec__label">Permiso de vuelo dron</div><div class="spec__value">Zona no restringida</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech__footer">
+      <span>Verificado por: Equipo técnico Punto de Fuga · Madrid</span>
+      <span>Próxima revisión: 14 sep. 2026</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn--primary" type="button">Ver tour 360°</button>
+    <button class="btn" type="button">Consultar disponibilidad</button>
+    <button class="btn" type="button">Descargar ficha técnica (PDF)</button>
+  </div>
+
+  <p class="footnote">
+    Datos ilustrativos con fines de mockup — locación ficticia. El bloque superior ("Información general") proviene de fuentes públicas
+    (Google Places API) y puede variar sin intervención de Punto de Fuga; incluye atribución obligatoria a Google. El bloque
+    "Ficha Técnica" es dato propietario, capturado y verificado en sitio por el equipo de Punto de Fuga — es la base del Sello de
+    Verificación y no se genera a partir de fuentes públicas ni de scraping de terceros.
+  </p>
+</div>
