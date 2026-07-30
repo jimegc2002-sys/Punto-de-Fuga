@@ -1,0 +1,504 @@
+<title>Formulario de Captura — Punto de Fuga</title>
+<style>
+  :root {
+    --bg: #eef0f1;
+    --surface: #ffffff;
+    --surface-sunken: #e5e8ea;
+    --ink: #14181d;
+    --ink-muted: #5b6570;
+    --ink-faint: #899299;
+    --border: #d8dcdf;
+    --border-strong: #c0c6ca;
+    --accent-verify: #c2570b;
+    --accent-verify-soft: #f4e2d2;
+    --accent-public: #3e6b6f;
+    --accent-public-soft: #dce8e8;
+    --danger: #a3331f;
+    --shadow: 0 1px 2px rgba(20, 24, 29, 0.04), 0 8px 24px rgba(20, 24, 29, 0.06);
+    --radius-s: 4px;
+    --radius-m: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151a; --surface: #1b1f26; --surface-sunken: #21262e;
+      --ink: #e8eaed; --ink-muted: #9aa3ad; --ink-faint: #6b7480;
+      --border: #2b3038; --border-strong: #3a4048;
+      --accent-verify: #e08a3e; --accent-verify-soft: #33261a;
+      --accent-public: #6fb3b8; --accent-public-soft: #1c2c2d;
+      --danger: #d9705c;
+      --shadow: 0 1px 2px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151a; --surface: #1b1f26; --surface-sunken: #21262e;
+    --ink: #e8eaed; --ink-muted: #9aa3ad; --ink-faint: #6b7480;
+    --border: #2b3038; --border-strong: #3a4048;
+    --accent-verify: #e08a3e; --accent-verify-soft: #33261a;
+    --accent-public: #6fb3b8; --accent-public-soft: #1c2c2d;
+    --danger: #d9705c;
+    --shadow: 0 1px 2px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #eef0f1; --surface: #ffffff; --surface-sunken: #e5e8ea;
+    --ink: #14181d; --ink-muted: #5b6570; --ink-faint: #899299;
+    --border: #d8dcdf; --border-strong: #c0c6ca;
+    --accent-verify: #c2570b; --accent-verify-soft: #f4e2d2;
+    --accent-public: #3e6b6f; --accent-public-soft: #dce8e8;
+    --danger: #a3331f;
+    --shadow: 0 1px 2px rgba(20,24,29,0.04), 0 8px 24px rgba(20,24,29,0.06);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  .page { max-width: 700px; margin: 0 auto; padding: 36px 20px 90px; }
+
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); margin-bottom: 6px; }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance; }
+  .lede { color: var(--ink-muted); font-size: 14.5px; margin: 0 0 26px; }
+
+  /* Stepper */
+  .stepper { display: flex; gap: 8px; margin-bottom: 28px; }
+  .step-pill {
+    flex: 1; padding: 10px 14px; border-radius: var(--radius-s);
+    border: 1px solid var(--border); background: var(--surface);
+    font-size: 12.5px; color: var(--ink-faint); transition: border-color .15s, color .15s, background .15s;
+  }
+  .step-pill__num { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 2px; }
+  .step-pill.is-active { border-color: var(--accent-verify); color: var(--ink); background: var(--accent-verify-soft); }
+  .step-pill.is-done { border-color: var(--accent-public); color: var(--ink); }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m);
+    box-shadow: var(--shadow); overflow: hidden; margin-bottom: 20px;
+  }
+  .panel__head {
+    padding: 16px 22px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .panel__head h2 { font-size: 15px; margin: 0; }
+  .who {
+    font-size: 11.5px; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .who--owner { background: var(--accent-public-soft); color: var(--accent-public); }
+  .who--staff { background: var(--accent-verify-soft); color: var(--accent-verify); }
+
+  .field-row { padding: 16px 22px; border-bottom: 1px solid var(--border); }
+  .field-row:last-child { border-bottom: none; }
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  label .optional { font-weight: 400; color: var(--ink-faint); font-size: 11.5px; margin-left: 5px; }
+  .hint { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
+
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%; padding: 9px 11px; font-size: 14px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-s);
+    font-family: inherit;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, .toggle:focus-visible {
+    outline: 2px solid var(--accent-verify); outline-offset: 1px;
+  }
+  .unit-input { display: flex; align-items: stretch; }
+  .unit-input input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .unit-input span {
+    display: flex; align-items: center; padding: 0 10px; font-size: 12.5px; color: var(--ink-muted);
+    background: var(--surface-sunken); border: 1px solid var(--border-strong); border-left: none;
+    border-top-right-radius: var(--radius-s); border-bottom-right-radius: var(--radius-s);
+  }
+
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .toggle-row label { margin-bottom: 0; }
+  .toggle {
+    position: relative; width: 42px; height: 24px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--surface-sunken); cursor: pointer; flex: none; appearance: none; transition: background .15s;
+  }
+  .toggle::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--ink-faint); transition: transform .15s, background .15s;
+  }
+  .toggle:checked { background: var(--accent-public-soft); border-color: var(--accent-public); }
+  .toggle:checked::after { transform: translateX(18px); background: var(--accent-public); }
+
+  /* Classification badge */
+  .classify {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 14px 22px; background: var(--surface-sunken); flex-wrap: wrap;
+  }
+  .classify__label { font-size: 12.5px; color: var(--ink-muted); }
+  .classify__badge {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .03em; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-faint); transition: all .15s;
+  }
+  .classify__badge[data-size="pequeno"] { border-color: var(--accent-public); color: var(--accent-public); background: var(--accent-public-soft); }
+  .classify__badge[data-size="mediano"] { border-color: #9a7b1f; color: #9a7b1f; background: #f4ecd2; }
+  .classify__badge[data-size="grande"] { border-color: var(--accent-verify); color: var(--accent-verify); background: var(--accent-verify-soft); }
+  :root[data-theme="dark"] .classify__badge[data-size="mediano"], @media (prefers-color-scheme: dark) { }
+  .classify__badge[data-size="mediano"] { }
+
+  /* Gate between steps */
+  .gate {
+    display: flex; align-items: center; gap: 14px; padding: 18px 22px; margin: 4px 0 20px;
+    border: 1px dashed var(--border-strong); border-radius: var(--radius-m); background: var(--surface-sunken);
+  }
+  .gate__icon { font-size: 20px; flex: none; }
+  .gate__text { font-size: 13px; color: var(--ink-muted); }
+  .gate__text strong { color: var(--ink); }
+
+  .advanced-toggle {
+    display: flex; align-items: center; gap: 8px; padding: 12px 22px; font-size: 13px; color: var(--accent-verify);
+    cursor: pointer; border-bottom: 1px solid var(--border); user-select: none;
+  }
+  .advanced-toggle__chev { transition: transform .15s; }
+  .advanced-toggle.is-open .advanced-toggle__chev { transform: rotate(90deg); }
+  .advanced-section { display: none; }
+  .advanced-section.is-open { display: block; }
+
+  .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+  .btn {
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-size: 13.5px; font-weight: 600; padding: 10px 18px; border-radius: var(--radius-s); cursor: pointer; font-family: inherit;
+  }
+  .btn--primary { background: var(--accent-verify); border-color: var(--accent-verify); color: #fff8f0; }
+  .btn--ghost { background: transparent; border-color: transparent; color: var(--ink-muted); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  .success {
+    display: none; text-align: center; padding: 48px 24px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .success.is-open { display: block; }
+  .success__icon {
+    width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--accent-public); color: var(--accent-public);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 16px;
+  }
+  .success h2 { font-size: 18px; margin: 0 0 6px; }
+  .success p { font-size: 13.5px; color: var(--ink-muted); max-width: 420px; margin: 0 auto; }
+
+  fieldset { border: none; margin: 0; padding: 0; }
+  .step { display: none; }
+  .step.is-open { display: block; }
+
+  @media (max-width: 480px) {
+    .panel__head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+
+<div class="page">
+  <div class="eyebrow">Punto de Fuga · Alta de locación</div>
+  <h1 id="formTitle">Registro del propietario</h1>
+  <p class="lede" id="formLede">Paso 1 de 2 — datos que completa el propietario del espacio en modo self-service.</p>
+
+  <div class="stepper">
+    <div class="step-pill is-active" id="pill-1"><span class="step-pill__num">Paso 1</span>Registro del propietario</div>
+    <div class="step-pill" id="pill-2"><span class="step-pill__num">Paso 2</span>Verificación técnica (in situ)</div>
+  </div>
+
+  <!-- ================= STEP 1 — OWNER SELF-SERVICE ================= -->
+  <form id="step1" class="step is-open">
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Datos generales</h2>
+        <span class="who who--owner">Completa: propietario</span>
+      </div>
+      <div class="field-row">
+        <label for="nombre">Nombre del espacio</label>
+        <input type="text" id="nombre" placeholder="p. ej. Nave Delta 12" required />
+      </div>
+      <div class="field-row">
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" placeholder="Empieza a escribir para autocompletar…" required />
+        <p class="hint">Autocompletado vía Google Places API — también trae categoría, fotos base y horario público.</p>
+      </div>
+      <div class="field-row field-grid">
+        <div>
+          <label for="categoria">Categoría</label>
+          <select id="categoria" required>
+            <option value="">Selecciona…</option>
+            <option>Nave industrial rehabilitada</option>
+            <option>Loft / ático</option>
+            <option>Palacio de congresos</option>
+            <option>Estudio fotográfico</option>
+            <option>Espacio singular / histórico</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div>
+          <label for="fotos">Fotos iniciales</label>
+          <input type="text" id="fotos" placeholder="Adjuntar (mín. 5 fotos)" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Matriz de clasificación</h2>
+        <span class="who who--owner">Completa: propietario</span>
+      </div>
+      <p style="padding: 0 22px; margin: 12px 0 0; font-size: 12.5px; color: var(--ink-muted);">
+        Con estos tres datos clasificamos el espacio automáticamente — esto determina qué te vamos a pedir en la
+        visita técnica del paso 2.
+      </p>
+      <div class="field-row field-grid">
+        <div>
+          <label for="aforo">Aforo máximo de pie</label>
+          <div class="unit-input"><input type="number" id="aforo" min="0" placeholder="0" required /><span>pers.</span></div>
+        </div>
+        <div>
+          <label for="superficie">Superficie total</label>
+          <div class="unit-input"><input type="number" id="superficie" min="0" placeholder="0" required /><span>m²</span></div>
+        </div>
+        <div>
+          <label for="altura">Altura de techo</label>
+          <div class="unit-input"><input type="number" id="altura" min="0" step="0.1" placeholder="0" required /><span>m</span></div>
+        </div>
+      </div>
+      <div class="classify">
+        <span class="classify__label">Clasificación automática del espacio</span>
+        <span class="classify__badge" id="classifyBadge" data-size="">Completa los campos →</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn--primary" id="toStep2">Continuar a verificación técnica →</button>
+    </div>
+  </form>
+
+  <!-- ================= STEP 2 — INTERNAL TECHNICAL TEAM ================= -->
+  <form id="step2" class="step">
+    <div class="gate">
+      <span class="gate__icon">🔒</span>
+      <span class="gate__text"><strong>A partir de aquí, visita técnica agendada por el equipo Punto de Fuga.</strong>
+      El registro del propietario terminó — estos campos los completa nuestro equipo en sitio y generan el Sello de Verificación.</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Capacidad y dimensiones</h2>
+        <span class="who who--staff">Completa: equipo técnico</span>
+      </div>
+      <div class="field-row field-grid">
+        <div>
+          <label for="aforoSentado">Aforo sentado</label>
+          <div class="unit-input"><input type="number" id="aforoSentado" min="0" placeholder="0" /><span>pers.</span></div>
+        </div>
+        <div>
+          <label for="salas">N.º de salas / ambientes</label>
+          <input type="number" id="salas" min="1" placeholder="1" />
+        </div>
+        <div>
+          <label for="medicion">Fuente de medición</label>
+          <select id="medicion">
+            <option>Cinta métrica</option>
+            <option>Escáner LiDAR (iPhone/iPad Pro)</option>
+            <option>Levantamiento con drone + fotogrametría</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Infraestructura eléctrica</h2>
+        <span class="who who--staff">Completa: equipo técnico</span>
+      </div>
+      <div class="field-row field-grid">
+        <div>
+          <label for="potencia">Potencia disponible</label>
+          <div class="unit-input"><input type="number" id="potencia" min="0" placeholder="0" /><span>kW</span></div>
+        </div>
+        <div>
+          <label for="acometida">Tipo de acometida</label>
+          <select id="acometida">
+            <option>Monofásica 230V</option>
+            <option>Trifásica 400V</option>
+          </select>
+        </div>
+        <div>
+          <label for="cuadros">Cuadros eléctricos</label>
+          <input type="number" id="cuadros" min="0" placeholder="0" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Accesos y logística de carga</h2>
+        <span class="who who--staff">Completa: equipo técnico</span>
+      </div>
+      <div class="field-row">
+        <div class="toggle-row">
+          <label for="muelle">Muelle de carga a cota 0<span class="optional" id="muelleTag">opcional para espacios pequeños</span></label>
+          <input type="checkbox" class="toggle" id="muelle" />
+        </div>
+      </div>
+      <div class="field-row field-grid">
+        <div>
+          <label for="anchoAcceso">Ancho de acceso principal</label>
+          <div class="unit-input"><input type="number" id="anchoAcceso" min="0" step="0.1" placeholder="0" /><span>m</span></div>
+        </div>
+        <div>
+          <label for="distanciaMontaje">Distancia carga → montaje</label>
+          <div class="unit-input"><input type="number" id="distanciaMontaje" min="0" placeholder="0" /><span>m</span></div>
+        </div>
+        <div>
+          <label for="horarioCarga">Horario permitido de carga</label>
+          <input type="text" id="horarioCarga" placeholder="p. ej. 7:00–11:00" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Zona de crew / backstage</h2>
+        <span class="who who--staff">Completa: equipo técnico</span>
+      </div>
+      <div class="field-row field-grid">
+        <div>
+          <label for="camerinos">Camerinos</label>
+          <input type="number" id="camerinos" min="0" placeholder="0" />
+        </div>
+        <div>
+          <label for="banosStaff">Baños de staff independientes</label>
+          <select id="banosStaff"><option>Sí</option><option>No</option></select>
+        </div>
+        <div>
+          <label for="wifiCrew">Wifi dedicado crew</label>
+          <div class="unit-input"><input type="number" id="wifiCrew" min="0" placeholder="0" /><span>Mbps</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVANCED / large-venue-only section -->
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Condiciones estructurales</h2>
+        <span class="who who--staff">Completa: equipo técnico</span>
+      </div>
+      <div class="advanced-toggle" id="advToggle" role="button" tabindex="0">
+        <span class="advanced-toggle__chev">▸</span>
+        <span id="advToggleLabel">Campos avanzados — recomendados para espacios medianos/grandes</span>
+      </div>
+      <div class="advanced-section" id="advSection">
+        <div class="field-row field-grid">
+          <div>
+            <label for="resistenciaSuelo">Resistencia de suelo</label>
+            <div class="unit-input"><input type="number" id="resistenciaSuelo" min="0" placeholder="0" /><span>kg/m²</span></div>
+          </div>
+          <div>
+            <label for="anclajes">Puntos de anclaje rigging</label>
+            <input type="number" id="anclajes" min="0" placeholder="0" />
+          </div>
+          <div>
+            <label for="limiteSonoro">Límite sonoro (normativa)</label>
+            <div class="unit-input"><input type="number" id="limiteSonoro" min="0" placeholder="0" /><span>dB</span></div>
+          </div>
+          <div>
+            <label for="permisoDron">Permiso de vuelo dron gestionado</label>
+            <select id="permisoDron"><option>Sí</option><option>No requiere</option><option>En trámite</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn--ghost" id="toStep1">← Volver</button>
+      <button type="submit" class="btn btn--primary">Enviar ficha técnica para revisión</button>
+    </div>
+  </form>
+
+  <div class="success" id="success">
+    <div class="success__icon">✓</div>
+    <h2>Ficha técnica enviada</h2>
+    <p>Queda pendiente de doble validación interna antes de activar el Sello de Verificación y publicar el tour 360°. (Prototipo — sin envío real.)</p>
+  </div>
+</div>
+
+<script>
+  var el = function (id) { return document.getElementById(id); };
+
+  // ---- Step navigation ----
+  function showStep(n) {
+    el('step1').classList.toggle('is-open', n === 1);
+    el('step2').classList.toggle('is-open', n === 2);
+    el('pill-1').classList.toggle('is-active', n === 1);
+    el('pill-1').classList.toggle('is-done', n === 2);
+    el('pill-2').classList.toggle('is-active', n === 2);
+    el('formTitle').textContent = n === 1 ? 'Registro del propietario' : 'Verificación técnica in situ';
+    el('formLede').textContent = n === 1
+      ? 'Paso 1 de 2 — datos que completa el propietario del espacio en modo self-service.'
+      : 'Paso 2 de 2 — datos que levanta el equipo técnico de Punto de Fuga durante la visita.';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  el('toStep2').addEventListener('click', function () { showStep(2); });
+  el('toStep1').addEventListener('click', function () { showStep(1); });
+
+  // ---- Live classification (pequeño / mediano / grande) ----
+  function classify() {
+    var aforo = parseFloat(el('aforo').value) || 0;
+    var sup = parseFloat(el('superficie').value) || 0;
+    var badge = el('classifyBadge');
+    if (!aforo && !sup) {
+      badge.textContent = 'Completa los campos →';
+      badge.dataset.size = '';
+      return null;
+    }
+    var size, label;
+    if (aforo >= 400 || sup >= 500) { size = 'grande'; label = 'GRANDE'; }
+    else if (aforo >= 120 || sup >= 150) { size = 'mediano'; label = 'MEDIANO'; }
+    else { size = 'pequeno'; label = 'PEQUEÑO'; }
+    badge.textContent = label;
+    badge.dataset.size = size;
+    return size;
+  }
+  ['aforo', 'superficie', 'altura'].forEach(function (id) {
+    el(id).addEventListener('input', function () {
+      var size = classify();
+      applyProgressiveFields(size);
+    });
+  });
+
+  // ---- Progressive disclosure driven by classification ----
+  function applyProgressiveFields(size) {
+    var muelleTag = el('muelleTag');
+    var advToggleLabel = el('advToggleLabel');
+    if (size === 'pequeno') {
+      muelleTag.textContent = 'opcional para espacios pequeños';
+    } else {
+      muelleTag.textContent = 'recomendado para tu tamaño de espacio';
+    }
+    if (size === 'grande') {
+      advToggleLabel.textContent = 'Campos avanzados — obligatorios para espacios grandes';
+      if (!el('advSection').classList.contains('is-open')) {
+        el('advToggle').click();
+      }
+    } else {
+      advToggleLabel.textContent = 'Campos avanzados — recomendados para espacios medianos/grandes';
+    }
+  }
+
+  // ---- Advanced section toggle ----
+  var advOpen = false;
+  function toggleAdvanced() {
+    advOpen = !advOpen;
+    el('advToggle').classList.toggle('is-open', advOpen);
+    el('advSection').classList.toggle('is-open', advOpen);
+  }
+  el('advToggle').addEventListener('click', toggleAdvanced);
+  el('advToggle').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAdvanced(); }
+  });
+
+  // ---- Submit (prototype only, no real backend) ----
+  el('step2').addEventListener('submit', function (e) {
+    e.preventDefault();
+    el('step2').style.display = 'none';
+    el('success').classList.add('is-open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
